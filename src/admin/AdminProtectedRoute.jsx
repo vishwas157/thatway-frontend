@@ -1,0 +1,7 @@
+import { Navigate, Outlet } from "react-router-dom";
+
+export default function AdminProtectedRoute() {
+  const adminToken = localStorage.getItem("admin_token");
+
+  return adminToken ? <Outlet /> : <Navigate to="/admin/login" />;
+}
